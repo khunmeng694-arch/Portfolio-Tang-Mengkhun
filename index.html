@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Tang Mengkhun — Year 3, Semester 2 Computer Science student at RUPP &amp; Backend Developer (Java, Spring Boot, MySQL, PostgreSQL, HTML, CSS, Bootstrap, JavaScript, React) based in Phnom Penh, Cambodia."
+  />
+  <meta name="author" content="Tang Mengkhun" />
+  <meta name="theme-color" content="#0F766E" />
+  <link rel="canonical" href="https://khunmeng694-arch.github.io/My-portfolio/" />
+
+  <!-- Open Graph / Telegram / Facebook / LinkedIn Link Preview Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tang Mengkhun · Portfolio" />
+  <meta property="og:url" content="https://khunmeng694-arch.github.io/My-portfolio/" />
+  <meta property="og:title" content="Tang Mengkhun — Backend &amp; Full-Stack Developer" />
+  <meta
+    property="og:description"
+    content="Year 3, Semester 2 Computer Science student at RUPP · Java, Spring Boot, MySQL, PostgreSQL, JavaScript &amp; React · Phnom Penh, Cambodia."
+  />
+  <meta property="og:image" content="https://khunmeng694-arch.github.io/My-portfolio/images/og-preview.jpg" />
+  <meta property="og:image:secure_url" content="https://khunmeng694-arch.github.io/My-portfolio/images/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta
+    property="og:image:alt"
+    content="Tang Mengkhun portfolio preview — Backend &amp; Full-Stack Developer with Java and Spring Boot code card"
+  />
+
+  <!-- Twitter / Large Preview Card (enables full-width banner card on Telegram) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://khunmeng694-arch.github.io/My-portfolio/" />
+  <meta name="twitter:title" content="Tang Mengkhun — Backend &amp; Full-Stack Developer" />
+  <meta
+    name="twitter:description"
+    content="Year 3, Semester 2 Computer Science student at RUPP · Java, Spring Boot, MySQL, PostgreSQL, JavaScript &amp; React · Phnom Penh, Cambodia."
+  />
+  <meta name="twitter:image" content="https://khunmeng694-arch.github.io/My-portfolio/images/og-preview.jpg" />
+  <meta
+    name="twitter:image:alt"
+    content="Tang Mengkhun portfolio preview — Backend &amp; Full-Stack Developer with Java and Spring Boot code card"
+  />
+
+  <title>Tang Mengkhun — Backend &amp; Full-Stack Developer</title>
+
+  <!-- Inline SVG Favicon (matches the site's accent palette) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-size='13' font-weight='700'%3ETM%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Typography: Plus Jakarta Sans (Display/UI), Inter (Body), JetBrains Mono (Accents)
+       Falls back gracefully to system fonts if viewed offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prevent theme flicker (FOUC) before CSS renders -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        // Fallback silently if storage is restricted
+      }
+    })();
+  </script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Keyboard Accessibility: Skip directly to main content -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =========================================================================
+       NAVIGATION BAR
+       Sticky header that transitions to a frosted-glass bar on scroll.
+       ========================================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <!-- Brand / Logo — CUSTOMIZE: Replace with your initials or name -->
+      <a class="navbar__brand" href="#hero" aria-label="Tang Mengkhun — Home">
+        <span class="brand-mark" aria-hidden="true">TM</span>
+        <span class="brand-name">Tang Mengkhun</span>
+      </a>
+
+      <!-- Desktop & Mobile Navigation Links -->
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="#hero">Home</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right Controls: Theme Toggle + Mobile Menu Toggle -->
+      <div class="navbar__actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Toggle light and dark theme"
+        >
+          <!-- Sun Icon (shown in dark mode to switch to light) -->
+          <svg
+            class="theme-icon icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+
+          <!-- Moon Icon (shown in light mode to switch to dark) -->
+          <svg
+            class="theme-icon icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Subtle Reading Progress Hairline -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <!-- Mobile Navigation Backdrop -->
+  <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <!-- =======================================================================
+         HERO SECTION
+         CUSTOMIZE: Update your availability badge, name, title, intro, and links.
+         ======================================================================= -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero__bg-glow" aria-hidden="true"></div>
+      <div class="hero__bg-grid" aria-hidden="true"></div>
+
+      <div class="container hero__container">
+        <div class="hero__content">
+          <!-- Status Badge (remove or edit as needed) -->
+          <div class="status-pill reveal">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span>Available for freelance &amp; full-time roles</span>
+          </div>
+
+          <p class="hero__eyebrow reveal" data-reveal-delay="60">Hello, I’m</p>
+
+          <!-- CUSTOMIZE: Your Name -->
+          <h1 class="hero__title reveal" data-reveal-delay="120">
+            Tang Mengkhun<span class="accent-dot" aria-hidden="true">.</span>
+          </h1>
+
+          <!-- CUSTOMIZE: Your Short Role / Title -->
+          <p class="hero__role reveal" data-reveal-delay="180">
+            Backend Developer &amp; Full-Stack Focus
+          </p>
+
+          <!-- CUSTOMIZE: Short Personal Introduction -->
+          <p class="hero__intro reveal" data-reveal-delay="240">
+            I’m a Year 3, Semester 2 Computer Science student at RUPP and a backend
+            developer working with Java, Spring Boot, MySQL, PostgreSQL, HTML, CSS,
+            Bootstrap, JavaScript, and React—while expanding my full-stack and core
+            Computer Science skills.
+          </p>
+
+          <!-- Primary & Secondary Call-to-Action Buttons -->
+          <div class="hero__actions reveal" data-reveal-delay="300">
+            <a class="btn btn--primary" href="#projects">
+              <span>View Selected Work</span>
+              <svg
+                class="btn__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a class="btn btn--secondary" href="#contact">
+              <span>Get in Touch</span>
+            </a>
+          </div>
+
+          <!-- Quick Social Links -->
+          <div class="hero__socials reveal" data-reveal-delay="360" aria-label="Social links">
+            <a
+              class="social-link"
+              href="https://github.com/khunmeng694-arch"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+            </a>
+            <a
+              class="social-link"
+              href="https://www.linkedin.com/in/tang-mengkhun-4499b4452?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+            <a
+              class="social-link"
+              href="https://t.me/KHUN10022007"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Telegram"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 5 2 12.5l7 1.5M21 5l-2.5 15L9 14M21 5 9 14m0 0v5l3.25-3.25"></path>
+              </svg>
+            </a>
+            <a
+              class="social-link"
+              href="https://web.facebook.com/kh.un.23508"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a
+              class="social-link"
+              href="mailto:khunmeng694@gmail.com"
+              aria-label="Send an email"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual: Developer Code Card -->
+        <div class="hero__visual reveal" data-reveal-delay="220" aria-label="Developer profile code preview">
+          <div class="code-card">
+            <div class="code-card__accent" aria-hidden="true"></div>
+            <div class="code-card__window">
+              <div class="code-card__bar">
+                <div class="code-card__dots" aria-hidden="true">
+                  <span class="code-dot code-dot--red"></span>
+                  <span class="code-dot code-dot--yellow"></span>
+                  <span class="code-dot code-dot--green"></span>
+                </div>
+                <span class="code-card__filename">DeveloperProfile.java</span>
+                <span class="code-card__lang">Spring Boot</span>
+              </div>
+
+              <pre class="code-card__body"><code><span class="code-line"><span class="code-ln">01</span><span class="tok-ann">@RestController</span></span>
+<span class="code-line"><span class="code-ln">02</span><span class="tok-ann">@RequestMapping</span>(<span class="tok-str">"/api/profile"</span>)</span>
+<span class="code-line"><span class="code-ln">03</span><span class="tok-kw">public class</span> <span class="tok-type">DeveloperProfile</span> {</span>
+<span class="code-line"><span class="code-ln">04</span></span>
+<span class="code-line"><span class="code-ln">05</span>  <span class="tok-type">String</span> name = <span class="tok-str">"Tang Mengkhun"</span>;</span>
+<span class="code-line"><span class="code-ln">06</span>  <span class="tok-type">String</span> study = <span class="tok-str">"RUPP · CS (Year 3, S2)"</span>;</span>
+<span class="code-line"><span class="code-ln">07</span>  <span class="tok-type">String</span> focus = <span class="tok-str">"Backend &amp; Full-Stack"</span>;</span>
+<span class="code-line"><span class="code-ln">08</span>  <span class="tok-type">String</span> city = <span class="tok-str">"Phnom Penh, Cambodia"</span>;</span>
+<span class="code-line"><span class="code-ln">09</span></span>
+<span class="code-line"><span class="code-ln">10</span>  <span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; stack = <span class="tok-type">List</span>.<span class="tok-fn">of</span>(</span>
+<span class="code-line"><span class="code-ln">11</span>    <span class="tok-str">"Java"</span>, <span class="tok-str">"Spring Boot"</span>,</span>
+<span class="code-line"><span class="code-ln">12</span>    <span class="tok-str">"MySQL"</span>, <span class="tok-str">"PostgreSQL"</span>,</span>
+<span class="code-line"><span class="code-ln">13</span>    <span class="tok-str">"JavaScript"</span>, <span class="tok-str">"React"</span></span>
+<span class="code-line"><span class="code-ln">14</span>  );</span>
+<span class="code-line"><span class="code-ln">15</span></span>
+<span class="code-line"><span class="code-ln">16</span>  <span class="tok-kw">boolean</span> <span class="tok-fn">openToWork</span>() {</span>
+<span class="code-line"><span class="code-ln">17</span>    <span class="tok-kw">return true</span>;</span>
+<span class="code-line"><span class="code-ln">18</span>  }</span>
+<span class="code-line"><span class="code-ln">19</span>}</span></code></pre>
+
+              <div class="code-card__footer">
+                <span class="code-card__status">
+                  <span class="code-card__status-dot" aria-hidden="true"></span>
+                  <span>Ready &middot; Clean APIs</span>
+                </span>
+                <span class="code-card__meta">UTF-8 &middot; Java</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Down Cue -->
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About section">
+        <span class="scroll-cue__label">Scroll</span>
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- =======================================================================
+         ABOUT SECTION
+         CUSTOMIZE: Replace images/profile.jpg with your own headshot photo and
+         update the bio paragraphs & highlights below.
+         ======================================================================= -->
+    <section class="section section--tinted about" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 / About</span>
+          <h2 class="section-title" id="about-heading">
+            Building reliable backends with a full-stack vision.
+          </h2>
+        </div>
+
+        <div class="about__grid">
+          <!-- Profile Picture Frame -->
+          <div class="about__media reveal">
+            <div class="profile-frame">
+              <div class="profile-frame__accent" aria-hidden="true"></div>
+              <div class="profile-frame__image-wrap" data-placeholder-label="images/profile.jpg">
+                <!-- CUSTOMIZE: Replace images/profile.jpg with your own portrait (recommended ~800x960px) -->
+                <img
+                  src="images/profile.jpg"
+                  alt="Portrait of Tang Mengkhun"
+                  class="profile-frame__img"
+                  width="800"
+                  height="960"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Bio Text & Highlights -->
+          <div class="about__body reveal" data-reveal-delay="120">
+            <p class="about__lead">
+              I’m Tang Mengkhun, a Year 3, Semester 2 student in the Department of Computer
+              Science at the Royal University of Phnom Penh (RUPP), and a backend developer
+              focused on growing into a well-rounded full-stack developer.
+            </p>
+            <p>
+              My technical foundation spans backend development with Java and Spring
+              Boot, relational databases with MySQL and PostgreSQL, and frontend
+              development with HTML, CSS, Bootstrap, JavaScript, and React. I enjoy
+              working across server-side logic, database design, and web interfaces to
+              build structured, reliable, and maintainable applications.
+            </p>
+            <p>
+              Through my Computer Science coursework and practice, I also work with C,
+              C++, C#, and Python, grounded in Data Structures &amp; Algorithms,
+              Computer Architecture, and foundational networking (CCNA: Introduction
+              to Networks course badge, Cisco, 2026). I’m passionate about continuous
+              learning and building clean, practical software solutions.
+            </p>
+
+            <!-- Quick Personal Highlights — CUSTOMIZE: Edit numbers & labels -->
+            <dl class="about__stats">
+              <div class="stat-item">
+                <dt class="stat-item__label">RUPP · Computer Science</dt>
+                <dd class="stat-item__value">Year 3, S2</dd>
+              </div>
+              <div class="stat-item">
+                <dt class="stat-item__label">Core Role</dt>
+                <dd class="stat-item__value">Backend</dd>
+              </div>
+              <div class="stat-item">
+                <dt class="stat-item__label">Focus</dt>
+                <dd class="stat-item__value">Full-Stack</dd>
+              </div>
+            </dl>
+
+            <div class="about__cta">
+              <a class="btn btn--secondary" href="#contact">
+                <span>Let’s Collaborate</span>
+                <svg
+                  class="btn__icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SKILLS SECTION
+         Categorized skill cards using reusable tag pills (no hardcoded levels).
+         ======================================================================= -->
+    <section class="section skills" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 / Skills</span>
+          <h2 class="section-title" id="skills-heading">
+            Core capabilities &amp; toolkit.
+          </h2>
+          <p class="section-subtitle">
+            Technologies, computer science fundamentals, and tools I work with
+            across backend, full-stack, and university projects.
+          </p>
+        </div>
+
+        <div class="skills__grid">
+          <!-- Card 1: Backend -->
+          <article class="skill-card reveal">
+            <div class="skill-card__header">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
+                  <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
+                  <line x1="6" x2="6.01" y1="6" y2="6"></line>
+                  <line x1="6" x2="6.01" y1="18" y2="18"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-card__title">Backend</h3>
+                <p class="skill-card__desc">Server-side applications &amp; Java frameworks</p>
+              </div>
+            </div>
+
+            <ul class="skill-tags" aria-label="Backend skills">
+              <li class="skill-tag">Java</li>
+              <li class="skill-tag">Spring Boot</li>
+            </ul>
+          </article>
+
+          <!-- Card 2: Frontend -->
+          <article class="skill-card reveal" data-reveal-delay="80">
+            <div class="skill-card__header">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-card__title">Frontend</h3>
+                <p class="skill-card__desc">Responsive interfaces &amp; web fundamentals</p>
+              </div>
+            </div>
+
+            <ul class="skill-tags" aria-label="Frontend skills">
+              <li class="skill-tag">HTML</li>
+              <li class="skill-tag">CSS</li>
+              <li class="skill-tag">Bootstrap</li>
+              <li class="skill-tag">JavaScript</li>
+              <li class="skill-tag">React</li>
+            </ul>
+          </article>
+
+          <!-- Card 3: Database -->
+          <article class="skill-card reveal">
+            <div class="skill-card__header">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"></path>
+                  <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-card__title">Database</h3>
+                <p class="skill-card__desc">Relational schema design &amp; SQL querying</p>
+              </div>
+            </div>
+
+            <ul class="skill-tags" aria-label="Database skills">
+              <li class="skill-tag">MySQL</li>
+              <li class="skill-tag">PostgreSQL</li>
+            </ul>
+          </article>
+
+          <!-- Card 4: Networking -->
+          <article class="skill-card reveal" data-reveal-delay="80">
+            <div class="skill-card__header">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                  <path d="M2 12h20"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-card__title">Networking</h3>
+                <p class="skill-card__desc">Foundational networking coursework</p>
+              </div>
+            </div>
+
+            <ul class="skill-tags" aria-label="Networking course badge">
+              <li class="skill-tag skill-tag--badge">
+                <span class="skill-tag__title">CCNA: Introduction to Networks</span>
+                <span class="skill-tag__meta">Cisco, 2026 &middot; Course Badge</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Card 5: Programming -->
+          <article class="skill-card reveal">
+            <div class="skill-card__header">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" x2="20" y1="19" y2="19"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-card__title">Programming</h3>
+                <p class="skill-card__desc">General-purpose &amp; systems languages</p>
+              </div>
+            </div>
+
+            <ul class="skill-tags" aria-label="Programming languages">
+              <li class="skill-tag">C</li>
+              <li class="skill-tag">C++</li>
+              <li class="skill-tag">C#</li>
+              <li class="skill-tag">Python</li>
+            </ul>
+          </article>
+
+          <!-- Card 6: Core CS -->
+          <article class="skill-card reveal" data-reveal-delay="80">
+            <div class="skill-card__header">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="16" height="16" x="4" y="4" rx="2"></rect>
+                  <rect width="6" height="6" x="9" y="9" rx="1"></rect>
+                  <path d="M15 2v2"></path>
+                  <path d="M15 20v2"></path>
+                  <path d="M2 15h2"></path>
+                  <path d="M2 9h2"></path>
+                  <path d="M20 15h2"></path>
+                  <path d="M20 9h2"></path>
+                  <path d="M9 2v2"></path>
+                  <path d="M9 20v2"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-card__title">Core CS</h3>
+                <p class="skill-card__desc">Computer science foundations</p>
+              </div>
+            </div>
+
+            <ul class="skill-tags" aria-label="Core Computer Science skills">
+              <li class="skill-tag">Data Structures &amp; Algorithms</li>
+              <li class="skill-tag">Computer Architecture</li>
+            </ul>
+          </article>
+
+          <!-- Card 7: Tools -->
+          <article class="skill-card reveal">
+            <div class="skill-card__header">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-card__title">Tools</h3>
+                <p class="skill-card__desc">IDEs, collaboration &amp; visual design</p>
+              </div>
+            </div>
+
+            <ul class="skill-tags" aria-label="Development tools">
+              <li class="skill-tag">VS Code</li>
+              <li class="skill-tag">IntelliJ IDEA</li>
+              <li class="skill-tag">NetBeans</li>
+              <li class="skill-tag">GitHub</li>
+              <li class="skill-tag">Canva</li>
+            </ul>
+          </article>
+
+          <!-- Card 8: Office -->
+          <article class="skill-card reveal" data-reveal-delay="80">
+            <div class="skill-card__header">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                  <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                  <path d="M10 9H8"></path>
+                  <path d="M16 13H8"></path>
+                  <path d="M16 17H8"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-card__title">Office</h3>
+                <p class="skill-card__desc">Documentation, spreadsheets &amp; presentations</p>
+              </div>
+            </div>
+
+            <ul class="skill-tags" aria-label="Office productivity tools">
+              <li class="skill-tag">Word</li>
+              <li class="skill-tag">Excel</li>
+              <li class="skill-tag">PowerPoint</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PROJECTS SECTION
+         Real GitHub projects with category filtering (All, Web App, UI & Web).
+         ======================================================================= -->
+    <section class="section section--tinted projects" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="projects__top">
+          <div class="section-header reveal">
+            <span class="section-eyebrow">03 / Projects</span>
+            <h2 class="section-title" id="projects-heading">Selected work.</h2>
+            <p class="section-subtitle">
+              Real projects from my GitHub spanning Spring Boot APIs, Java desktop
+              applications, Python video dubbing, and frontend web interfaces.
+            </p>
+          </div>
+
+          <!-- Interactive Category Filter -->
+          <div class="project-filters reveal" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+              All
+            </button>
+            <button type="button" class="filter-btn" data-filter="web-app" aria-pressed="false">
+              Web App
+            </button>
+            <button type="button" class="filter-btn" data-filter="ui-design" aria-pressed="false">
+              UI &amp; Web
+            </button>
+          </div>
+        </div>
+
+        <div class="projects__grid" id="projects-grid">
+          <!-- Project 1: Attendance Management System -->
+          <article class="project-card reveal" data-category="web-app">
+            <div class="project-card__media" data-placeholder-label="images/Full-Api-attandance.png">
+              <img
+                src="images/Full-Api-attandance.png"
+                alt="Screenshot of Attendance Management System REST API Tester"
+                class="project-card__img"
+                width="1200"
+                height="750"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__category">Web App</span>
+                <span class="project-card__year">2026</span>
+              </div>
+              <h3 class="project-card__title">Attendance Management System</h3>
+              <p class="project-card__desc">
+                A school attendance REST API built with Java and Spring Boot featuring
+                cookie-based JWT authentication, Spring Security, JPA with PostgreSQL,
+                role-based admin and teacher modules, Excel import/export, and Swagger
+                OpenAPI documentation.
+              </p>
+              <ul class="project-card__tags" aria-label="Technologies used">
+                <li>Java</li>
+                <li>Spring Boot</li>
+                <li>Spring Security</li>
+                <li>JWT</li>
+                <li>JPA</li>
+                <li>PostgreSQL</li>
+                <li>Swagger</li>
+              </ul>
+              <div class="project-card__links">
+                <a class="project-link project-link--primary" href="https://github.com/khunmeng694-arch/Full-api-springboot-Attandance-system" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Product Management System -->
+          <article class="project-card reveal" data-reveal-delay="80" data-category="web-app">
+            <div class="project-card__media" data-placeholder-label="images/product-management.png">
+              <img
+                src="images/product-management.png"
+                alt="Screenshot of Product Management System Java desktop application"
+                class="project-card__img"
+                width="1200"
+                height="750"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__category">Web App</span>
+                <span class="project-card__year">2026</span>
+              </div>
+              <h3 class="project-card__title">Product Management System</h3>
+              <p class="project-card__desc">
+                A Java Swing desktop application connected to MySQL via JDBC with
+                role-based login for Admin, Sales, and Stock staff. Includes dedicated
+                panels for products, stock tracking, sales dashboards and charts, staff
+                accounts, and reports.
+              </p>
+              <ul class="project-card__tags" aria-label="Technologies used">
+                <li>Java</li>
+                <li>Swing</li>
+                <li>MySQL</li>
+                <li>JDBC</li>
+              </ul>
+              <div class="project-card__links">
+                <a class="project-link project-link--primary" href="https://github.com/khunmeng694-arch/product_Manahement" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: KhmerDub Studio -->
+          <article class="project-card reveal" data-category="web-app">
+            <div class="project-card__media" data-placeholder-label="images/khmerdub-studio.png">
+              <img
+                src="images/khmerdub-studio.png"
+                alt="Screenshot of KhmerDub Studio video dubbing application"
+                class="project-card__img"
+                width="1200"
+                height="750"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__category">Web App</span>
+                <span class="project-card__year">2026</span>
+              </div>
+              <h3 class="project-card__title">KhmerDub Studio</h3>
+              <p class="project-card__desc">
+                A Python and FastAPI web application with a multi-track HTML/CSS/JS
+                timeline editor that translates and dubs Mandarin Chinese and English
+                videos into Khmer using vocal separation, speech recognition, speaker
+                diarization, and voice cloning.
+              </p>
+              <ul class="project-card__tags" aria-label="Technologies used">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>JavaScript</li>
+                <li>FFmpeg</li>
+              </ul>
+              <div class="project-card__links">
+                <a class="project-link project-link--primary" href="https://github.com/khunmeng694-arch/KhmerStudio-voiceOver" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Spring Boot REST API Practice -->
+          <article class="project-card reveal" data-reveal-delay="80" data-category="web-app">
+            <div class="project-card__media project-card__media--title">
+              <div class="project-title-card">
+                <span class="project-title-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </span>
+                <span class="project-title-card__eyebrow">CRUD Practice &middot; Spring Boot</span>
+                <span class="project-title-card__name">Spring Boot REST API Practice</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__category">Web App</span>
+                <span class="project-card__year">2026</span>
+              </div>
+              <h3 class="project-card__title">Spring Boot REST API Practice</h3>
+              <p class="project-card__desc">
+                A Java and Spring Boot Web MVC CRUD practice project organized into
+                controller, service, repository, and model layers with REST endpoints
+                for book, student, and teacher modules.
+              </p>
+              <ul class="project-card__tags" aria-label="Technologies used">
+                <li>Java</li>
+                <li>Spring Boot</li>
+                <li>Spring Web MVC</li>
+                <li>REST API</li>
+              </ul>
+              <div class="project-card__links">
+                <a class="project-link project-link--primary" href="https://github.com/khunmeng694-arch/Springboot_Homework" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5: UI Web Design -->
+          <article class="project-card reveal" data-category="ui-design">
+            <div class="project-card__media" data-placeholder-label="images/project-ui-web-design.jpg">
+              <img
+                src="images/project-ui-web-design.jpg"
+                alt="Screenshot of Urban Roast — UI Web Design website"
+                class="project-card__img"
+                width="1200"
+                height="750"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__category">UI &amp; Web</span>
+                <span class="project-card__year">2026</span>
+              </div>
+              <h3 class="project-card__title">UI Web Design</h3>
+              <p class="project-card__desc">
+                A multi-page coffee shop website ("Urban Roast") built with HTML and
+                CSS, featuring home, menu, gallery, and contact pages with shared
+                navigation and structured page layouts.
+              </p>
+              <ul class="project-card__tags" aria-label="Technologies used">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Multi-Page Layout</li>
+              </ul>
+              <div class="project-card__links">
+                <a class="project-link project-link--primary" href="https://khunmeng694-arch.github.io/Ui-web-design/" target="_blank" rel="noopener noreferrer">
+                  <span>Live Demo</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+                <a class="project-link" href="https://github.com/khunmeng694-arch/Ui-web-design" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 6: Khun Learning -->
+          <article class="project-card reveal" data-reveal-delay="80" data-category="ui-design">
+            <div class="project-card__media" data-placeholder-label="images/project-khunlearning.jpg">
+              <img
+                src="images/project-khunlearning.jpg"
+                alt="Screenshot of Khun Learning login page"
+                class="project-card__img"
+                width="1200"
+                height="750"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__category">UI &amp; Web</span>
+                <span class="project-card__year">2026</span>
+              </div>
+              <h3 class="project-card__title">Khun Learning</h3>
+              <p class="project-card__desc">
+                An HTML, CSS, and JavaScript coding study site in Khmer with chapter
+                lessons, a light/dark mode toggle, interactive code lab, and a login
+                and registration page connected to Supabase authentication.
+              </p>
+              <ul class="project-card__tags" aria-label="Technologies used">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Supabase</li>
+              </ul>
+              <div class="project-card__links">
+                <a class="project-link project-link--primary" href="https://github.com/khunmeng694-arch/khunlearning" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 7: Book Cover -->
+          <article class="project-card reveal" data-category="ui-design">
+            <div class="project-card__media" data-placeholder-label="images/project-book-cover.jpg">
+              <img
+                src="images/project-book-cover.jpg"
+                alt="Screenshot of Khmer Book Cover Studio"
+                class="project-card__img"
+                width="1200"
+                height="750"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__category">UI &amp; Web</span>
+                <span class="project-card__year">2026</span>
+              </div>
+              <h3 class="project-card__title">Book Cover</h3>
+              <p class="project-card__desc">
+                A browser-based Khmer Book Cover Studio built with HTML, Tailwind CSS,
+                and JavaScript. Lets users drag and position Khmer text fields (school,
+                class, subject, name, and academic year), switch background presets,
+                save drafts, and export covers as PNG or PDF.
+              </p>
+              <ul class="project-card__tags" aria-label="Technologies used">
+                <li>HTML</li>
+                <li>Tailwind CSS</li>
+                <li>JavaScript</li>
+                <li>jsPDF</li>
+              </ul>
+              <div class="project-card__links">
+                <a class="project-link project-link--primary" href="https://github.com/khunmeng694-arch/Book-Cover" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CONTACT SECTION
+         CUSTOMIZE: Update your email, location, social URLs, and optionally connect
+         the form to Formspree / Web3Forms / your own backend in script.js.
+         ======================================================================= -->
+    <section class="section contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 / Contact</span>
+          <h2 class="section-title" id="contact-heading">Let’s start a conversation.</h2>
+          <p class="section-subtitle">
+            Have a project in mind, a role to discuss, or just want to say hello?
+            Drop a note below or reach out directly.
+          </p>
+        </div>
+
+        <div class="contact__grid">
+          <!-- Left Column: Direct Info & Social Profiles -->
+          <div class="contact__info reveal">
+            <div class="contact-detail-list">
+              <!-- Direct Email with Copy Action -->
+              <div class="contact-detail">
+                <div class="contact-detail__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <div class="contact-detail__content">
+                  <span class="contact-detail__label">Email</span>
+                  <div class="contact-detail__row">
+                    <a class="contact-detail__value" href="mailto:khunmeng694@gmail.com">
+                      khunmeng694@gmail.com
+                    </a>
+                    <button
+                      type="button"
+                      class="copy-btn"
+                      id="copy-email-btn"
+                      data-email="khunmeng694@gmail.com"
+                      aria-label="Copy email address"
+                      title="Copy email address"
+                    >
+                      <svg class="copy-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                      </svg>
+                      <span id="copy-feedback">Copy</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Location -->
+              <div class="contact-detail">
+                <div class="contact-detail__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="contact-detail__content">
+                  <span class="contact-detail__label">Location</span>
+                  <span class="contact-detail__value">Sangkat Boeung Keng Kang 3, Khan Boeung Keng Kang, Phnom Penh, Cambodia</span>
+                </div>
+              </div>
+
+              <!-- Response Time -->
+              <div class="contact-detail">
+                <div class="contact-detail__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div class="contact-detail__content">
+                  <span class="contact-detail__label">Availability</span>
+                  <span class="contact-detail__value">Typically replies within 24 hours</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="contact__socials">
+              <p class="contact__socials-label">Elsewhere on the web</p>
+              <div class="social-row">
+                <a class="social-pill" href="https://github.com/khunmeng694-arch" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+                <a class="social-pill" href="https://www.linkedin.com/in/tang-mengkhun-4499b4452?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect width="4" height="12" x="2" y="9"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+                <a class="social-pill" href="https://t.me/KHUN10022007" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 5 2 12.5l7 1.5M21 5l-2.5 15L9 14M21 5 9 14m0 0v5l3.25-3.25"></path>
+                  </svg>
+                  <span>Telegram</span>
+                </a>
+                <a class="social-pill" href="https://web.facebook.com/kh.un.23508" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                  </svg>
+                  <span>Facebook</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Clean Contact Form -->
+          <div class="contact__form-card reveal" data-reveal-delay="100">
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="name">Name</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Jane Doe"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="form-error" id="name-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="email">Email</label>
+                  <input
+                    class="form-input"
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="jane@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="form-error" id="email-error" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="subject">Subject <span class="form-optional">(Optional)</span></label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  placeholder="Project inquiry or hello"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="message">Message</label>
+                <textarea
+                  class="form-input form-textarea"
+                  id="message"
+                  name="message"
+                  rows="5"
+                  placeholder="Tell me a bit about what you're building or how I can help..."
+                  required
+                ></textarea>
+                <span class="form-error" id="message-error" role="alert"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn--primary btn--full">
+                  <span>Send Message</span>
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m22 2-7 20-4-9-9-4Z"></path>
+                    <path d="M22 2 11 13"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Live Status Message (populated via script.js) -->
+              <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">
+        &copy; <span id="current-year">2026</span> Tang Mengkhun. Crafted with HTML, CSS &amp; JavaScript.
+      </p>
+
+      <nav class="footer__nav" aria-label="Footer Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <button
+    type="button"
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Back to top"
+    title="Back to top"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
